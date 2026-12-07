@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary meta tags -->
+    <title>Verify a Credential | Cicada Web Solutions</title>
+    <meta name="title" content="Verify a Credential | Cicada Web Solutions" />
+    <meta
+      name="description"
+      content="Verify the authenticity of internship certificates issued by Cicada Web Solutions."
+    />
+
+    <!-- Favicon -->
+    <link rel="shortcut icon" href="../favicon.ico" type="image/ico" />
+
+    <!-- Global & Shared Site Styles -->
+    <link rel="stylesheet" href="../styles/style.css" />
+    <link rel="stylesheet" href="css/verification.css" />
+
+    <!-- GSAP & Scripts -->
+    <script src="../modules/gsap/umd/gsap.js" defer></script>
+    <script src="js/common.js" defer></script>
+    <script src="js/verification.js" defer></script>
+  </head>
+
+  <body class="verify-body is-loaded">
+    <!-- Header -->
+    <nav class="navBar" aria-label="Primary Navigation">
+      <div class="mobTopbar">
+        <a href="../index.html" class="brand-link" aria-label="Cicada Web Solutions Home">
+          <img
+            src="../assets/logo-transparent.png"
+            class="mobTopLogo"
+            alt="Cicada Logo"
+          />
+        </a>
+        <button
+          type="button"
+          class="icon menu-btn"
+          id="menuBtn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileMenu"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="overlay" id="mobileMenu">
+        <ul class="navList">
+          <li class="listItem"><a href="../index.html">Home</a></li>
+          <li class="listItem"><a href="../index.html#services">Services</a></li>
+          <li class="listItem"><a href="../index.html#about">About</a></li>
+          <li class="listItem"><a href="../index.html#pricing">Pricing</a></li>
+          <li class="listItem"><a href="./" class="is-active" aria-current="page">Verify</a></li>
+        </ul>
+
+        <button type="button" class="button" id="contactButton">Contact</button>
+      </div>
+
+      <div class="pcTopBar">
+        <a href="../index.html" class="brand-link" aria-label="Cicada Web Solutions Home">
+          <img
+            src="../assets/logo-transparent.png"
+            class="pcTopLogo"
+            alt="Cicada Logo"
+          />
+        </a>
+
+        <ul class="pcNavList">
+          <li class="listItem"><a href="../index.html">Home</a></li>
+          <li class="listItem"><a href="../index.html#services">Services</a></li>
+          <li class="listItem"><a href="../index.html#about">About</a></li>
+          <li class="listItem"><a href="../index.html#pricing">Pricing</a></li>
+          <li class="listItem"><a href="./" class="is-active" aria-current="page">Verify</a></li>
+        </ul>
+
+        <button type="button" class="button" id="pcContactButton">Contact</button>
+      </div>
+    </nav>
+
+    <main class="verify-main">
+      <div class="verify-bg-glow" aria-hidden="true">
+        <div class="greenGlow">
+          <div class="greenCircle1"></div>
+          <div class="greenCircle2"></div>
+          <div class="greenCircle3"></div>
+        </div>
+        <div class="blueGlow">
+          <div class="blueCircle1"></div>
+          <div class="blueCircle2"></div>
+          <div class="blueCircle3"></div>
+        </div>
+      </div>
+
+      <div class="verify-container">
+        <section class="verify-hero" aria-labelledby="verifyHeading">
+          <p class="verify-eyebrow gs-reveal">OFFICIAL CREDENTIAL VERIFICATION</p>
+          <h1 class="verify-heading gs-reveal" id="verifyHeading">
+            Verify a Credential<span class="accent-green">.</span>
+          </h1>
+          <p class="verify-description gs-reveal">
+            Verify the authenticity of internship certificates issued by Cicada Web Solutions.
+          </p>
+
+          <div class="verify-form-wrap gs-reveal">
+            <form id="verifyForm" novalidate>
+              <label for="certificateIdInput" class="verify-label">
+                Certificate ID
+              </label>
+
+              <div class="verify-input-group">
+                <input
+                  type="text"
+                  id="certificateIdInput"
+                  name="certificateId"
+                  class="verify-input"
+                  placeholder="CWS-INT-2026-0001"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  aria-describedby="certificateIdHelper verifyFeedback"
+                  required
+                />
+
+                <button
+                  type="submit"
+                  id="verifySubmitBtn"
+                  class="button verify-submit-btn"
+                >
+                  <span class="verify-btn-text">Verify Certificate</span>
+                  <span class="verify-btn-spinner" aria-hidden="true"></span>
+                  <svg
+                    class="verify-btn-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+              </div>
+
+              <p class="verify-helper-text" id="certificateIdHelper">
+                Enter the unique Certificate ID printed on your internship certificate.
+              </p>
+
+              <div
+                id="verifyFeedback"
+                class="verify-feedback"
+                role="status"
+                aria-live="polite"
+                hidden
+              ></div>
+            </form>
+
+            <div class="id-locator" aria-label="Where to locate your Certificate ID">
+              <div class="id-locator-preview" aria-hidden="true">
+                <div class="id-locator-preview-lines">
+                  <span></span>
+                  <span></span>
+                </div>
+                <div class="id-locator-preview-footer">
+                  <div class="id-locator-corner">
+                    <span class="id-locator-qr"></span>
+                    <span class="id-locator-highlight"></span>
+                  </div>
+                </div>
+              </div>
+              <p class="id-locator-copy">
+                <strong>Locating your ID:</strong> Find the credential code formatted as
+                <span class="id-locator-code">CWS-INT-YYYY-XXXX</span> below the QR code in the
+                bottom-right corner of your certificate, or scan the QR code directly.
+              </p>
+            </div>
+          </div>
+
+          <div class="verify-steps gs-reveal" aria-label="Verification steps">
+            <div class="verify-step">
+              <span class="verify-step-num">01</span>
+              <h2 class="verify-step-title">Enter Certificate ID</h2>
+              <p class="verify-step-desc">
+                Input the unique credential identifier printed on the issued certificate.
+              </p>
+            </div>
+            <div class="verify-step">
+              <span class="verify-step-num">02</span>
+              <h2 class="verify-step-title">Verify Authenticity</h2>
+              <p class="verify-step-desc">
+                The portal validates the credential against official Cicada Web Solutions records.
+              </p>
+            </div>
+            <div class="verify-step">
+              <span class="verify-step-num">03</span>
+              <h2 class="verify-step-title">View Internship Details</h2>
+              <p class="verify-step-desc">
+                Review verified candidate role, internship dates, skills and official issuance status.
+              </p>
+            </div>
+          </div>
+
+          <div class="verify-support gs-reveal" aria-label="Verification Support">
+            <div>
+              <h2 class="verify-support-heading">Need assistance verifying a credential?</h2>
+              <p class="verify-support-text">
+                Reach out to our team if a certificate cannot be verified or appears incorrect.
+              </p>
+            </div>
+            <div class="verify-support-links">
+              <a href="mailto:cicadawebsolutions@gmail.com" class="verify-support-link">
+                cicadawebsolutions@gmail.com
+              </a>
+              <a href="tel:+918946059859" class="verify-support-link">
+                +91-89460-59859
+              </a>
+              <a
+                href="https://wa.me/+918778688185"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="verify-support-link"
+              >
+                +91-87786-88185
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-left">
+          <img src="../assets/cicada.jpg" alt="Cicada Logo" class="footer-logo" />
+          <h2 class="footer-brand">CICADA<span>.</span></h2>
+        </div>
+
+        <div class="footer-center">
+          <div class="social-icons">
+            <a href="https://www.linkedin.com/company/cicada-web-solutions/" id="linkedin" aria-label="LinkedIn">
+              <img src="../icons/linkedin.png" alt="LinkedIn" />
+            </a>
+            <a href="https://github.com/vibhakar2007/cicada_web_solutions" id="github" aria-label="GitHub">
+              <img src="../icons/github.png" alt="GitHub" />
+            </a>
+            <a href="https://www.instagram.com/cicadawebsolutions/" id="insta" aria-label="Instagram">
+              <img src="../icons/instagram.png" alt="Instagram" />
+            </a>
+            <a href="https://wa.me/+918778688185" id="facebook" aria-label="WhatsApp">
+              <img src="../icons/facebook.png" alt="Facebook" />
+            </a>
+          </div>
+
+          <p class="copyright">Cicada © All rights reserved</p>
+        </div>
+
+        <div class="footer-right">
+          <p>+91-89460-59859</p>
+          <p>+91-87786-88185</p>
+          <p>cicadawebsolutions@gmail.com</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

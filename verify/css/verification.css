@@ -1,0 +1,1251 @@
+/* ==========================================================================
+   Cicada Web Solutions — Internship Verification Portal Styles
+   Extends ../globals.css and ../styles/style.css without altering root pages.
+   ========================================================================== */
+
+:root {
+  --verify-surface: #0a0a0a;
+  --verify-surface-elevated: #101010;
+  --verify-border: rgba(255, 255, 255, 0.14);
+  --verify-border-strong: rgba(255, 255, 255, 0.28);
+  --verify-text: #fffff0;
+  --verify-muted: #a4a4a4;
+  --verify-subtle: #787878;
+  --verify-green: #058c42;
+  --verify-green-bright: #10b981;
+  --verify-green-bg: rgba(5, 140, 66, 0.12);
+  --verify-green-border: rgba(16, 185, 129, 0.35);
+  --verify-amber: #ffc857;
+  --verify-amber-bg: rgba(255, 200, 87, 0.1);
+  --verify-amber-border: rgba(255, 200, 87, 0.35);
+  --verify-red: #ef4444;
+  --verify-red-bg: rgba(239, 68, 68, 0.1);
+  --verify-red-border: rgba(239, 68, 68, 0.35);
+}
+
+/* Ensure verification portal renders immediately without the index preloader */
+.verify-body .navBar,
+.verify-body section {
+  opacity: 1;
+  visibility: visible;
+}
+
+.verify-body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--black);
+  color: var(--verify-text);
+  overflow-x: hidden;
+}
+
+/* Neutralize global `span { color: var(--green); }` inside verification main */
+.verify-main span {
+  color: inherit;
+}
+
+.verify-main .accent-green {
+  color: var(--verify-green-bright);
+}
+
+/* Navbar refinements for sub-route links */
+.verify-body .pcTopLogo,
+.verify-body .mobTopLogo {
+  display: block;
+}
+
+.verify-body .brand-link {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.verify-body .listItem a.is-active {
+  color: var(--gold);
+}
+
+.verify-body .nav-cta-link {
+  text-decoration: none;
+}
+
+.verify-body .menu-btn {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 768px) {
+  .verify-body .menu-btn {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .verify-body .overlay {
+    height: 100dvh;
+    margin-top: 0;
+    padding: 7.5rem 1.5rem 2.5rem;
+    justify-content: center;
+    gap: 2.25rem;
+  }
+
+  .verify-body .overlay .navList {
+    gap: 2rem;
+  }
+
+  .verify-body #contactButton {
+    margin-bottom: 0;
+  }
+}
+
+/* Focus visibility for keyboard accessibility */
+.verify-body a:focus-visible,
+.verify-body button:focus-visible,
+.verify-body input:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Ambient glow matching index.html, kept restrained */
+.verify-main {
+  position: relative;
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 2rem 1.5rem 5rem;
+}
+
+.verify-bg-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.verify-bg-glow .greenGlow {
+  opacity: 0.45;
+  top: 10%;
+  left: -10%;
+}
+
+.verify-bg-glow .blueGlow {
+  opacity: 0.4;
+  top: 35%;
+  right: -5%;
+}
+
+/* Shared container */
+.verify-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.intern-container {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   /verify/ — Public Verification Hero & Form
+   ========================================================================== */
+
+.verify-hero {
+  padding-top: clamp(2rem, 6vw, 4.5rem);
+  padding-bottom: 3rem;
+}
+
+.verify-eyebrow {
+  font-family: var(--ff-Michroma);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--verify-muted);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.verify-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background-color: var(--verify-green-bright);
+}
+
+.verify-heading {
+  font-family: var(--ff-Nippo);
+  font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+}
+
+.verify-description {
+  font-family: var(--ff-Poppins);
+  font-size: clamp(0.98rem, 1.8vw, 1.125rem);
+  line-height: 1.7;
+  color: var(--verify-muted);
+  max-width: 58ch;
+  margin-bottom: 2.75rem;
+}
+
+/* Verification Form */
+.verify-form-wrap {
+  border-top: 1px solid var(--verify-border);
+  border-bottom: 1px solid var(--verify-border);
+  padding: 2.25rem 0;
+  margin-bottom: 3rem;
+}
+
+.verify-label {
+  display: block;
+  font-family: var(--ff-Michroma);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verify-muted);
+  margin-bottom: 0.85rem;
+}
+
+.verify-input-group {
+  display: flex;
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.verify-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background-color: var(--verify-surface);
+  border: 1px solid var(--verify-border-strong);
+  color: var(--white);
+  font-family: var(--ff-Nippo);
+  font-size: 1.125rem;
+  letter-spacing: 0.06em;
+  padding: 0.95rem 1.2rem;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.verify-input::placeholder {
+  color: #5e5e5e;
+  letter-spacing: 0.06em;
+}
+
+.verify-input:hover {
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.verify-input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background-color: #0e0e0e;
+}
+
+.verify-input[aria-invalid="true"] {
+  border-color: var(--verify-red);
+}
+
+.verify-submit-btn {
+  flex: 0 0 auto;
+  gap: 0.65rem;
+  padding: 0.95rem 1.75rem;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.verify-submit-btn:disabled {
+  opacity: 0.75;
+  cursor: wait;
+  transform: none;
+}
+
+.verify-btn-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.verify-submit-btn:hover:not(:disabled) .verify-btn-icon {
+  transform: translateX(3px);
+}
+
+.verify-btn-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  display: none;
+  animation: spin 0.75s linear infinite;
+}
+
+.verify-submit-btn.is-loading .verify-btn-spinner {
+  display: inline-block;
+}
+
+.verify-submit-btn.is-loading .verify-btn-icon {
+  display: none;
+}
+
+.verify-helper-text {
+  font-size: 0.875rem;
+  color: var(--verify-muted);
+  margin-top: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Inline feedback message */
+.verify-feedback {
+  margin-top: 1.25rem;
+  padding: 0.95rem 1.15rem;
+  border-left: 2px solid transparent;
+  background-color: var(--verify-surface-elevated);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.verify-feedback[hidden] {
+  display: none;
+}
+
+.verify-feedback--error {
+  border-left-color: var(--verify-red);
+  background-color: var(--verify-red-bg);
+  color: #fecaca;
+}
+
+.verify-feedback--unavailable {
+  border-left-color: var(--verify-amber);
+  background-color: var(--verify-amber-bg);
+  color: #fde68a;
+}
+
+.verify-feedback--loading {
+  border-left-color: var(--blue);
+  background-color: rgba(29, 86, 250, 0.1);
+  color: #dbeafe;
+}
+
+.verify-feedback-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Certificate ID Locator Schematic */
+.id-locator {
+  margin-top: 1.75rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--verify-border);
+  background-color: var(--verify-surface);
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.id-locator-preview {
+  width: 78px;
+  height: 54px;
+  flex-shrink: 0;
+  border: 1px solid var(--verify-border-strong);
+  background: #050505;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.id-locator-preview-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.id-locator-preview-lines span {
+  display: block;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.id-locator-preview-lines span:first-child {
+  width: 65%;
+}
+
+.id-locator-preview-lines span:last-child {
+  width: 45%;
+}
+
+.id-locator-preview-footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.id-locator-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.id-locator-highlight {
+  display: block;
+  width: 24px;
+  height: 4px;
+  border: 1px solid var(--verify-green-bright);
+  background-color: rgba(16, 185, 129, 0.25);
+}
+
+.id-locator-qr {
+  display: block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.id-locator-copy {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--verify-muted);
+}
+
+.id-locator-copy strong {
+  color: var(--white);
+  font-weight: 500;
+}
+
+.id-locator-code {
+  font-family: var(--ff-Nippo);
+  color: var(--verify-green-bright);
+  letter-spacing: 0.04em;
+}
+
+/* Three-step verification explanation */
+.verify-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  padding-bottom: 3rem;
+  border-bottom: 1px solid var(--verify-border);
+}
+
+.verify-step {
+  padding-top: 0.5rem;
+}
+
+.verify-step-num {
+  font-family: var(--ff-Michroma);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--verify-green-bright);
+  margin-bottom: 0.55rem;
+  display: block;
+}
+
+.verify-step-title {
+  font-family: var(--ff-Nippo);
+  font-size: 1.05rem;
+  color: var(--white);
+  font-weight: 400;
+  margin-bottom: 0.35rem;
+}
+
+.verify-step-desc {
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--verify-muted);
+}
+
+/* Support section */
+.verify-support {
+  padding-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.verify-support-heading {
+  font-family: var(--ff-Nippo);
+  font-size: 1rem;
+  color: var(--white);
+  margin-bottom: 0.25rem;
+}
+
+.verify-support-text {
+  font-size: 0.875rem;
+  color: var(--verify-muted);
+}
+
+.verify-support-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.verify-support-link {
+  color: var(--verify-text);
+  text-decoration: none;
+  font-size: 0.875rem;
+  border-bottom: 1px solid var(--verify-border-strong);
+  padding-bottom: 2px;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.verify-support-link:hover {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+}
+
+/* ==========================================================================
+   /verify/intern.html — Individual Credential Page
+   ========================================================================== */
+
+.intern-main {
+  padding-top: clamp(1.5rem, 4vw, 3rem);
+  padding-bottom: 5rem;
+}
+
+.intern-breadcrumb {
+  margin-bottom: 2rem;
+}
+
+.intern-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--ff-Nippo);
+  font-size: 0.9rem;
+  color: var(--verify-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.intern-back-link:hover {
+  color: var(--white);
+}
+
+.intern-back-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Loading Skeleton */
+.intern-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  padding: 2rem 0;
+}
+
+.intern-skeleton[hidden] {
+  display: none;
+}
+
+.skeleton-bar {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 25%,
+    rgba(255, 255, 255, 0.11) 50%,
+    rgba(255, 255, 255, 0.05) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonShimmer 1.5s infinite linear;
+  height: 16px;
+}
+
+.skeleton-bar--status {
+  height: 76px;
+  width: 100%;
+}
+
+.skeleton-bar--title {
+  height: 52px;
+  width: 60%;
+}
+
+.skeleton-bar--subtitle {
+  height: 22px;
+  width: 38%;
+}
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.skeleton-bar--cell {
+  height: 68px;
+}
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* State Panels (Revoked / Not Found / Unavailable) */
+.state-panel {
+  border: 1px solid var(--verify-border);
+  background-color: var(--verify-surface);
+  padding: clamp(2rem, 5vw, 3.25rem);
+  margin-top: 1rem;
+}
+
+.state-panel[hidden] {
+  display: none;
+}
+
+.state-panel--revoked {
+  border-color: var(--verify-red-border);
+  border-left: 3px solid var(--verify-red);
+}
+
+.state-panel--not-found {
+  border-color: var(--verify-border-strong);
+  border-left: 3px solid var(--verify-muted);
+}
+
+.state-panel--unavailable {
+  border-color: var(--verify-amber-border);
+  border-left: 3px solid var(--verify-amber);
+}
+
+.state-panel-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--ff-Michroma);
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.state-panel--revoked .state-panel-badge {
+  color: #fca5a5;
+}
+
+.state-panel--not-found .state-panel-badge {
+  color: var(--verify-muted);
+}
+
+.state-panel--unavailable .state-panel-badge {
+  color: var(--verify-amber);
+}
+
+.state-panel-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.state-panel-title {
+  font-family: var(--ff-Nippo);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 1rem;
+}
+
+.state-panel-message {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--verify-muted);
+  max-width: 60ch;
+  margin-bottom: 1.75rem;
+}
+
+.state-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--verify-border);
+  border-bottom: 1px solid var(--verify-border);
+  margin-bottom: 2rem;
+}
+
+.state-panel-meta-label {
+  display: block;
+  font-family: var(--ff-Michroma);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verify-subtle);
+  margin-bottom: 0.3rem;
+}
+
+.state-panel-meta-value {
+  font-family: var(--ff-Nippo);
+  font-size: 1rem;
+  color: var(--white);
+}
+
+.state-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Valid Credential Content Wrapper */
+.credential-record[hidden] {
+  display: none;
+}
+
+/* Section A — Verification Status */
+.status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.25rem 2rem;
+  padding: 1.5rem 1.75rem;
+  background-color: var(--verify-surface);
+  border: 1px solid var(--verify-green-border);
+  border-left: 3px solid var(--verify-green-bright);
+  margin-bottom: 3rem;
+}
+
+.status-banner-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.status-shield {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--verify-green-bg);
+  border: 1px solid var(--verify-green-border);
+  color: var(--verify-green-bright);
+}
+
+.status-shield svg {
+  width: 20px;
+  height: 20px;
+}
+
+.status-label-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.status-title {
+  font-family: var(--ff-Nippo);
+  font-size: 1.2rem;
+  color: var(--verify-green-bright);
+  letter-spacing: 0.02em;
+}
+
+.status-statement {
+  font-size: 0.9rem;
+  color: var(--verify-muted);
+  line-height: 1.5;
+}
+
+.status-banner-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2rem;
+  text-align: left;
+}
+
+.status-meta-item {
+  min-width: 120px;
+}
+
+.status-meta-label {
+  display: block;
+  font-family: var(--ff-Michroma);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--verify-subtle);
+  margin-bottom: 0.25rem;
+}
+
+.status-meta-value {
+  font-family: var(--ff-Nippo);
+  font-size: 0.98rem;
+  color: var(--white);
+  letter-spacing: 0.03em;
+}
+
+/* Section B — Candidate Information */
+.candidate-section {
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid var(--verify-border);
+  margin-bottom: 2.75rem;
+}
+
+.candidate-eyebrow {
+  font-family: var(--ff-Michroma);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--verify-muted);
+  margin-bottom: 0.85rem;
+}
+
+.candidate-name {
+  font-family: var(--ff-Nippo);
+  font-size: clamp(2.35rem, 6vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 0.85rem;
+  word-break: break-word;
+}
+
+.candidate-role-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.1rem;
+  margin-bottom: 0.75rem;
+}
+
+.candidate-designation {
+  font-family: var(--ff-Nippo);
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  color: var(--verify-text);
+  font-weight: 400;
+}
+
+.candidate-sep {
+  color: var(--verify-subtle);
+}
+
+.candidate-domain {
+  font-size: 1rem;
+  color: var(--verify-muted);
+}
+
+.candidate-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1rem;
+}
+
+.completion-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--ff-Nippo);
+  font-size: 0.88rem;
+  color: var(--verify-green-bright);
+  border: 1px solid var(--verify-green-border);
+  background-color: var(--verify-green-bg);
+  padding: 0.32rem 0.8rem;
+}
+
+.completion-badge svg {
+  width: 14px;
+  height: 14px;
+}
+
+.candidate-institution {
+  font-size: 0.925rem;
+  color: var(--verify-muted);
+}
+
+.candidate-institution[hidden] {
+  display: none;
+}
+
+/* Shared Editorial Section Styling */
+.credential-section {
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid var(--verify-border);
+  margin-bottom: 2.75rem;
+}
+
+.credential-section[hidden] {
+  display: none;
+}
+
+.credential-section-heading {
+  font-family: var(--ff-Michroma);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--verify-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Section C — Internship Overview Grid */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-top: 1px solid var(--verify-border);
+  border-left: 1px solid var(--verify-border);
+}
+
+.overview-item {
+  padding: 1.15rem 1.2rem;
+  border-right: 1px solid var(--verify-border);
+  border-bottom: 1px solid var(--verify-border);
+  background-color: var(--verify-surface);
+}
+
+.overview-label {
+  display: block;
+  font-family: var(--ff-Michroma);
+  font-size: 0.62rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--verify-subtle);
+  margin-bottom: 0.45rem;
+}
+
+.overview-value {
+  font-family: var(--ff-Nippo);
+  font-size: 1rem;
+  color: var(--white);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+/* Section D — About the Internship */
+.about-internship-text {
+  font-family: var(--ff-Poppins);
+  font-size: 1.02rem;
+  line-height: 1.8;
+  color: #d4d4d4;
+  max-width: 68ch;
+}
+
+/* Section E — Roles and Responsibilities */
+.responsibilities-list {
+  list-style: none;
+  border-top: 1px solid var(--verify-border);
+}
+
+.responsibility-item {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--verify-border);
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: #dedede;
+}
+
+.responsibility-index {
+  font-family: var(--ff-Michroma);
+  font-size: 0.7rem;
+  color: var(--verify-green-bright);
+  letter-spacing: 0.08em;
+}
+
+/* Section F — Skills and Technologies */
+.skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.skill-tag {
+  font-family: var(--ff-Nippo);
+  font-size: 0.88rem;
+  color: var(--verify-text);
+  background-color: var(--verify-surface);
+  border: 1px solid var(--verify-border-strong);
+  padding: 0.45rem 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+/* Credential Actions */
+.credential-actions-section {
+  padding-top: 0.25rem;
+}
+
+.credential-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: center;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--ff-Nippo);
+  font-size: 0.95rem;
+  padding: 0.78rem 1.25rem;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid var(--verify-border-strong);
+  background-color: transparent;
+  color: var(--white);
+  transition: border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.action-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.action-btn:hover {
+  border-color: var(--white);
+  background-color: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
+}
+
+.action-btn--primary {
+  background-color: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+.action-btn--primary:hover {
+  background-color: transparent;
+  border-color: var(--blue);
+}
+
+.action-btn--copied {
+  border-color: var(--verify-green-border);
+  background-color: var(--verify-green-bg);
+  color: var(--verify-green-bright);
+}
+
+.action-btn[hidden] {
+  display: none;
+}
+
+.print-only-url {
+  display: none;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .overview-grid,
+  .skeleton-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .verify-input-group {
+    flex-direction: column;
+  }
+
+  .verify-submit-btn {
+    width: 100%;
+  }
+
+  .verify-steps {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .id-locator {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .status-banner {
+    padding: 1.25rem;
+  }
+
+  .credential-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 520px) {
+  .overview-grid,
+  .skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .verify-btn-spinner,
+  .skeleton-bar {
+    animation: none;
+  }
+
+  .verify-input,
+  .verify-btn-icon,
+  .action-btn,
+  .button,
+  .buttonInverse,
+  .listItem {
+    transition: none;
+  }
+
+  .action-btn:hover,
+  .button:hover,
+  .buttonInverse:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Print Stylesheet
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 16mm;
+  }
+
+  body.verify-body {
+    background: #ffffff !important;
+    color: #111111 !important;
+    min-height: auto;
+  }
+
+  .navBar,
+  .footer,
+  .verify-bg-glow,
+  .intern-breadcrumb,
+  .credential-actions,
+  .intern-skeleton {
+    display: none !important;
+  }
+
+  .verify-main,
+  .intern-main {
+    padding: 0 !important;
+  }
+
+  .intern-container {
+    max-width: 100%;
+  }
+
+  .status-banner {
+    background: #f0fdf4 !important;
+    border: 1px solid #86efac !important;
+    border-left: 4px solid #058c42 !important;
+    color: #111111 !important;
+    margin-bottom: 1.5rem;
+    break-inside: avoid;
+  }
+
+  .status-shield {
+    background: #dcfce7 !important;
+    border-color: #86efac !important;
+    color: #058c42 !important;
+  }
+
+  .status-title,
+  .completion-badge,
+  .responsibility-index {
+    color: #058c42 !important;
+  }
+
+  .completion-badge {
+    background: #f0fdf4 !important;
+    border-color: #86efac !important;
+  }
+
+  .candidate-name,
+  .candidate-designation,
+  .overview-value,
+  .status-meta-value,
+  .skill-tag {
+    color: #111111 !important;
+  }
+
+  .candidate-domain,
+  .candidate-institution,
+  .status-statement,
+  .about-internship-text,
+  .responsibility-item,
+  .credential-section-heading,
+  .candidate-eyebrow,
+  .overview-label,
+  .status-meta-label {
+    color: #444444 !important;
+  }
+
+  .candidate-section,
+  .credential-section {
+    border-bottom-color: #d4d4d8 !important;
+    padding-bottom: 1.4rem;
+    margin-bottom: 1.4rem;
+  }
+
+  .overview-grid {
+    border-top-color: #d4d4d8 !important;
+    border-left-color: #d4d4d8 !important;
+    break-inside: avoid;
+  }
+
+  .overview-item {
+    background: #ffffff !important;
+    border-color: #d4d4d8 !important;
+    break-inside: avoid;
+  }
+
+  .responsibility-item,
+  .responsibilities-list {
+    border-color: #d4d4d8 !important;
+  }
+
+  .skill-tag {
+    background: #ffffff !important;
+    border-color: #a1a1aa !important;
+    color: #111111 !important;
+  }
+
+  .print-only-url {
+    display: block !important;
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #d4d4d8;
+    font-size: 0.8rem;
+    color: #444444 !important;
+    word-break: break-all;
+  }
+}
