@@ -16,5 +16,23 @@
     "skills": [],
     "certificateUrl": "certificates/CWS-2026-1101.pdf",
     "authorizedSignatory": "Vibhakar — Founder & CEO"
+  },
+  {
+    "certificateId": "CWS-INT-2026-1102",
+    "name": "Chandru A",
+    "designation": "Full Stack Web Development Intern",
+    "domain": "Full Stack Web Development",
+    "institution": "",
+    "startDate": "2026-11-24",
+    "endDate": "2026-12-08",
+    "issuedDate": "2026-12-08",
+    "mode": "",
+    "completionStatus": "Successfully Completed",
+    "certificateStatus": "valid",
+    "description": "Successfully completed the Full Stack Web Development Internship Program at Cicada Web Solutions from 24 November, 2026 to 8 December, 2026, demonstrating dedication, professionalism, and growth while contributing to the company's projects and objectives.",
+    "responsibilities": [],
+    "skills": [],
+    "certificateUrl": "certificates/CWS-2026-1102.pdf",
+    "authorizedSignatory": "Vibhakar — Founder & CEO"
   }
 ]
